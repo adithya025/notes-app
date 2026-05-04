@@ -1,0 +1,383 @@
+/* ===== Reset & Base ===== */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #1e293b;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 60px 20px;
+}
+
+a {
+    color: #4f46e5;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ===== Card Container (auth pages) ===== */
+.auth-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 12px;
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.07);
+    padding: 40px 36px;
+}
+
+.auth-card .card-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.auth-card .card-header h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 6px;
+}
+
+.auth-card .card-header p {
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+/* ===== Form Elements ===== */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 6px;
+}
+
+.form-group input[type="text"],
+.form-group input[type="password"],
+.form-group textarea {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: #1e293b;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* ===== Buttons ===== */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: inherit;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-primary {
+    width: 100%;
+    background-color: #4f46e5;
+    color: #ffffff;
+    padding: 12px 20px;
+    margin-top: 4px;
+}
+
+.btn-primary:hover {
+    background-color: #4338ca;
+}
+
+.btn-sm {
+    padding: 6px 14px;
+    font-size: 0.8rem;
+    border-radius: 6px;
+}
+
+.btn-indigo {
+    background-color: #4f46e5;
+    color: #ffffff;
+}
+
+.btn-indigo:hover {
+    background-color: #4338ca;
+}
+
+.btn-red {
+    background-color: #ef4444;
+    color: #ffffff;
+}
+
+.btn-red:hover {
+    background-color: #dc2626;
+}
+
+.btn-outline {
+    background: transparent;
+    color: #4f46e5;
+    border: 1px solid #c7d2fe;
+}
+
+.btn-outline:hover {
+    background-color: #eef2ff;
+}
+
+/* ===== Auth Footer Links ===== */
+.auth-footer {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+/* ===== Error Message ===== */
+.alert-error {
+    background-color: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    margin-bottom: 20px;
+}
+
+/* ============================================
+   NOTES / DASHBOARD PAGE
+   ============================================ */
+
+/* Full-width layout wrapper */
+.page-wrapper {
+    width: 100%;
+    max-width: 780px;
+}
+
+/* Top bar */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.top-bar h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.top-bar .user-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 0.9rem;
+    color: #475569;
+}
+
+.top-bar .user-info a {
+    color: #ef4444;
+    font-weight: 500;
+    font-size: 0.85rem;
+}
+
+.top-bar .user-info a:hover {
+    text-decoration: underline;
+}
+
+/* Section cards */
+.section-card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.07);
+    padding: 28px 32px;
+    margin-bottom: 24px;
+}
+
+.section-card h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* Add-note form layout */
+.add-note-form .form-row {
+    margin-bottom: 16px;
+}
+
+.add-note-form .form-row:last-of-type {
+    margin-bottom: 0;
+}
+
+.add-note-form .form-actions {
+    margin-top: 16px;
+}
+
+/* Note list */
+.note-list {
+    list-style: none;
+}
+
+.note-item {
+    padding: 18px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.note-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.note-item:first-child {
+    padding-top: 0;
+}
+
+.note-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.note-item-header h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin: 0;
+}
+
+.note-item-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.note-item p {
+    font-size: 0.9rem;
+    color: #475569;
+    margin: 6px 0 4px;
+    white-space: pre-wrap;
+}
+
+.note-item .note-date {
+    font-size: 0.78rem;
+    color: #94a3b8;
+}
+
+/* Edit panel (details/summary) */
+.note-item details {
+    margin-top: 12px;
+}
+
+.note-item details summary {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #4f46e5;
+    cursor: pointer;
+    list-style: none;
+}
+
+.note-item details summary::-webkit-details-marker {
+    display: none;
+}
+
+.note-item details summary::before {
+    content: "✎ ";
+}
+
+.note-item details[open] summary {
+    margin-bottom: 14px;
+}
+
+.edit-form {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 18px;
+}
+
+.edit-form .form-row {
+    margin-bottom: 14px;
+}
+
+.edit-form .form-row:last-of-type {
+    margin-bottom: 0;
+}
+
+.edit-form .form-actions {
+    margin-top: 14px;
+}
+
+/* Empty state */
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #94a3b8;
+    font-size: 0.95rem;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+    body {
+        padding: 30px 14px;
+    }
+
+    .auth-card {
+        padding: 30px 22px;
+    }
+
+    .section-card {
+        padding: 20px 18px;
+    }
+
+    .top-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .note-item-header {
+        flex-direction: column;
+    }
+}

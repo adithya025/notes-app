@@ -1,0 +1,103 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Notes App</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="page-wrapper">
+
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <h1>My Notes</h1>
+            <div class="user-info">
+                <span>Hello, {{ user.username }}</span>
+                <a href="{% url 'logout' %}">Logout</a>
+            </div>
+        </div>
+
+        <!-- Add New Note -->
+        <div class="section-card">
+            <h2>Add New Note</h2>
+            <form action="{% url 'notes' %}" method="POST" class="add-note-form">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="add">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="title">Title</label>
+                        <input type="text" name="title" id="title" placeholder="Note title" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="content">Content</label>
+                        <textarea name="content" id="content" rows="4" placeholder="Write your note here…" required></textarea>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-indigo">Add Note</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Notes List -->
+        <div class="section-card">
+            <h2>Your Notes</h2>
+
+            {% if notes %}
+                <ul class="note-list">
+                    {% for note in notes %}
+                        <li class="note-item">
+                            <div class="note-item-header">
+                                <h3>{{ note.title }}</h3>
+                                <div class="note-item-actions">
+                                    <form action="{% url 'notes' %}" method="POST">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="action" value="delete">
+                                        <input type="hidden" name="note_id" value="{{ note.id }}">
+                                        <button type="submit" class="btn btn-sm btn-red">Delete</button>
+                                    </form>
+                                </div>
+                            </div>
+                            <p>{{ note.content }}</p>
+                            <span class="note-date">Updated: {{ note.updated_at|date:"M d, Y – H:i" }}</span>
+
+                            <details>
+                                <summary>Edit note</summary>
+                                <form action="{% url 'notes' %}" method="POST" class="edit-form">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="action" value="update">
+                                    <input type="hidden" name="note_id" value="{{ note.id }}">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="edit_title_{{ note.id }}">Title</label>
+                                            <input type="text" name="title" id="edit_title_{{ note.id }}" value="{{ note.title }}" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="edit_content_{{ note.id }}">Content</label>
+                                            <textarea name="content" id="edit_content_{{ note.id }}" rows="4" required>{{ note.content }}</textarea>
+                                        </div>
+                                    </div>
+                                    <div class="form-actions">
+                                        <button type="submit" class="btn btn-sm btn-indigo">Update Note</button>
+                                    </div>
+                                </form>
+                            </details>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <div class="empty-state">
+                    <p>No notes yet. Add one above!</p>
+                </div>
+            {% endif %}
+        </div>
+
+    </div>
+</body>
+</html>
